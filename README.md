@@ -164,6 +164,21 @@ the peak level of Teams' own playback (a single number per session, never the
 audio itself, and never from the microphone), and controls per-app volume and
 mute through the Windows Core Audio API.
 
+## How this was built
+
+The design, the behaviour spec and all of the testing are mine; most of the
+code was written by [Claude Code](https://claude.com/claude-code) against
+that spec, reviewed step by step and tested on my own machine. The
+[blog post](https://modernworkspacehub.com/mute-apps-during-teams-calls/)
+covers what that was actually like.
+
+Which means I cannot vouch for the provenance of every line the way I could
+if I had typed it myself. What I can say is that the audio interop comes from
+NAudio (MIT) rather than pasted-in COM declarations, the only direct Windows
+calls are three documented API signatures, and the rest is application logic
+specific to this tool. If you spot anything that looks like it belongs to
+someone else, open an issue and it will be credited or rewritten.
+
 ## Licence
 
 [MIT](LICENSE): free to use, copy, modify and share, at home or at work.
@@ -172,6 +187,9 @@ Provided **as-is, without warranty of any kind**. It is a small tool that
 changes per-app audio state; it has been written carefully (exact state
 restore, crash recovery), but you use it at your own risk and nobody is
 liable if it misbehaves.
+
+Third-party components bundled in the release, and the licence of each, are
+listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Files it keeps
 
